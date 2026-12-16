@@ -1,0 +1,16 @@
+name: FightNightChampion
+options:
+  bundleIdPrefix: com.custom
+targets:
+  FightNightChampion:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources: [Sources]
+    info:
+      path: Resources/Info.plist
+    settings:
+      base:
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
