@@ -1,0 +1,44 @@
+name: Build Unsigned IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: |
+          cd FightNightLauncher
+          xcodegen generate
+
+      - name: Build App
+        run: |
+          cd FightNightLauncher
+          xcodebuild -project FightNightChampion.xcodeproj \
+            -scheme FightNightChampion \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package IPA
+        run: |
+          cd FightNightLauncher
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/FightNightChampion.app Payload/
+          zip -r FightNightChampion.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FightNightChampion-IPA
+          path: FightNightLauncher/FightNightChampion.ipa
